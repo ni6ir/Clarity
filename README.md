@@ -1,6 +1,6 @@
 # Clarity — Smart Quiz & Examination System
 
-An offline-first quiz and examination application built with HTML5, CSS3, and vanilla JavaScript. The interface uses a full dark, low-contrast charcoal palette with muted sage accents and warm secondary colors.
+An offline-first quiz and examination application built with HTML5, CSS3, and vanilla JavaScript.
 
 ## Run the project on Windows
 
@@ -46,11 +46,9 @@ Passwords are stored as salted PBKDF2-SHA-256 hashes rather than plain text. Thi
 ## Project structure
 
 ```text
-smart-quiz-system/
 ├── index.html
 ├── OPEN-CLARITY.bat
 ├── README.md
-├── START-HERE.txt
 ├── css/
 │   └── style.css
 └── js/
