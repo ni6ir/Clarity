@@ -4,11 +4,9 @@ An offline-first quiz and examination application built with HTML5, CSS3, and va
 
 ## Run the project on Windows
 
-1. Extract the complete ZIP archive.
-2. Open the `smart-quiz-system` folder.
-3. Double-click `OPEN-CLARITY.bat`.
-4. The batch file starts a local web server and opens `http://127.0.0.1:8000` in your browser.
-5. Keep the minimized server window open while using the application.
+1. Double-click `OPEN-CLARITY.bat`, or use the Github-deployed site 'https://ni6ir.github.io/Clarity/'
+2. The batch file starts a local web server and opens `http://127.0.0.1:8000` in your browser.
+3. Keep the minimized server window open while using the application.
 
 The local server is used so the browser can provide the Web Crypto API needed for password hashing. If the batch file cannot find Python, open a terminal in this folder and run:
 
