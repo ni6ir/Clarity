@@ -2,7 +2,7 @@
 
 An offline-first quiz and examination application built with HTML5, CSS3, and vanilla JavaScript.
 
-## Run the project on Windows
+## Run the project
 
 1. Use https://ni6ir.github.io/Clarity/ , or double-click `OPEN-CLARITY.bat`.
 2. The batch file starts a local web server and opens `http://127.0.0.1:8000` in your browser.
