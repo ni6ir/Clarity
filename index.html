@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191c20">
+  <meta name="description" content="An offline-first smart quiz and examination system with local accounts, practice, and timed exams.">
+  <title>Clarity — Smart Quiz & Exam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <section class="auth-screen" id="authScreen" aria-label="Clarity account access" hidden>
+    <div class="auth-brand"><span class="brand-mark">C</span><span class="brand-copy"><strong>clarity</strong><small>LEARNING SPACE</small></span></div>
+    <div class="auth-card">
+      <div class="auth-card-heading"><div class="eyebrow">YOUR PERSONAL LEARNING SPACE</div><h1>Welcome to Clarity.</h1><p>Sign in to continue learning, or create an account to keep your progress separate.</p></div>
+      <div id="loginPanel">
+        <form id="loginForm" class="auth-form" novalidate>
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" name="username" autocomplete="username" required maxlength="20" placeholder="Enter your username">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Enter your password">
+          <div class="auth-message" id="loginMessage" role="alert" hidden></div>
+          <button class="button button-primary auth-submit" id="loginSubmit" type="submit">Sign in</button>
+        </form>
+        <p class="auth-switch">New to Clarity? <button type="button" class="auth-link" id="showRegister">Create an account</button></p>
+      </div>
+      <div id="registerPanel" hidden>
+        <form id="registerForm" class="auth-form" novalidate>
+          <label for="registerName">Full name</label>
+          <input id="registerName" name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="e.g. Alex Morgan">
+          <label for="registerUsername">Username</label>
+          <input id="registerUsername" name="username" autocomplete="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_-]{3,20}" placeholder="3–20 letters, numbers, _ or -">
+          <label for="registerPassword">Password</label>
+          <input id="registerPassword" name="new-password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="At least 8 characters">
+          <label for="registerConfirmPassword">Confirm password</label>
+          <input id="registerConfirmPassword" name="confirm-password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="Enter your password again">
+          <div class="auth-message" id="registerMessage" role="alert" hidden></div>
+          <button class="button button-primary auth-submit" id="registerSubmit" type="submit">Create account</button>
+        </form>
+        <p class="auth-switch">Already registered? <button type="button" class="auth-link" id="showLogin">Sign in</button></p>
+      </div>
+      <div class="auth-local-note"><span class="status-dot"></span><span>Offline account · Your progress is saved separately in this browser.</span></div>
+    </div>
+    <p class="auth-disclaimer">Clarity is a local learning project. Accounts are stored in this browser and are not synchronized between devices.</p>
+  </section>
+
+  <div class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" data-go="dashboard" aria-label="Clarity dashboard">
+        <span class="brand-mark">C</span>
+        <span class="brand-copy"><strong>clarity</strong><small>LEARNING SPACE</small></span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-item" data-view="practice"><span class="nav-icon">◉</span> Practice</button>
+        <button class="nav-item" data-view="exam"><span class="nav-icon">▤</span> Examinations</button>
+        <button class="nav-item" data-view="question-bank"><span class="nav-icon">▧</span> Question bank</button>
+      </nav>
+
+      <div class="side-label side-label-spaced">YOUR PROGRESS</div>
+      <nav class="nav-list" aria-label="Progress navigation">
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">⌁</span> Analytics</button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span> Attempt history</button>
+        <button class="nav-item" data-view="mistakes"><span class="nav-icon">✎</span> Mistake notebook</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="offline-card"><span class="status-dot"></span><div><strong>Local workspace</strong><small>Your data stays in this browser</small></div></div>
+        <div class="sidebar-user"><div class="avatar" id="sidebarAvatar">U</div><div class="sidebar-user-copy"><strong id="sidebarUserName">User</strong><small id="sidebarUserHandle">@username</small></div><button class="logout-button" id="logoutButton" type="button" title="Sign out" aria-label="Sign out">↪</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="pageTitle">Overview</strong></div>
+        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><div class="top-avatar" id="topAvatar">U</div></div>
+      </header>
+
+      <div class="page-content">
+        <section class="view active" id="view-dashboard">
+          <div class="page-heading heading-row">
+            <div><div class="eyebrow">YOUR LEARNING OVERVIEW</div><h1>Good to see you.</h1><p class="subheading">Build consistency, identify gaps, and measure your progress.</p></div>
+            <button class="button button-primary" data-go="practice">＋ Start practicing</button>
+          </div>
+          <div id="dashboardStats" class="stats-grid"></div>
+          <div class="dashboard-grid">
+            <article class="panel performance-panel"><div class="panel-heading"><div><h2>Performance overview</h2><p>Your recent assessment scores</p></div><button class="text-button" data-go="analytics">View analytics ↗</button></div><div id="dashboardChart" class="chart-area"></div></article>
+            <article class="panel focus-panel"><div class="panel-heading"><div><h2>Focus areas</h2><p>Topics that need more practice</p></div></div><div id="focusAreas"></div></article>
+          </div>
+          <article class="panel recent-panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>Your latest practice sessions and exams</p></div><button class="text-button" data-go="history">View history ↗</button></div><div id="recentActivity"></div></article>
+          <div class="callout-strip"><div class="callout-icon">✦</div><div><strong>Small improvements compound.</strong><p>Use practice mode to strengthen weaker topics before taking a timed examination.</p></div><button class="button button-light" data-go="practice">Practice now</button></div>
+        </section>
+
+        <section class="view" id="view-practice">
+          <div class="page-heading"><div class="eyebrow">LEARN AT YOUR OWN PACE</div><h1>Practice session</h1><p class="subheading">Get instant feedback and let the system adjust to your performance.</p></div>
+          <div id="practiceSetup" class="panel setup-panel"></div>
+          <div id="practiceWorkspace" class="workspace-mount"></div>
+        </section>
+
+        <section class="view" id="view-exam">
+          <div class="page-heading"><div class="eyebrow">ASSESS YOUR KNOWLEDGE</div><h1>Examinations</h1><p class="subheading">Simulate an examination with a fixed question set and countdown timer.</p></div>
+          <div id="examSetup" class="panel setup-panel"></div>
+          <div id="examWorkspace" class="workspace-mount"></div>
+        </section>
+
+        <section class="view" id="view-question-bank">
+          <div class="page-heading heading-row"><div><div class="eyebrow">BUILD YOUR OWN MATERIAL</div><h1>Question bank</h1><p class="subheading">Create, organize, and maintain the questions used by your sessions.</p></div><button class="button button-primary" id="addQuestionButton">＋ Add question</button></div>
+          <div id="questionBankPanel" class="panel"></div>
+        </section>
+
+        <section class="view" id="view-analytics">
+          <div class="page-heading"><div class="eyebrow">UNDERSTAND YOUR PROGRESS</div><h1>Learning analytics</h1><p class="subheading">Review your accuracy, topic-level performance, and improvement over time.</p></div>
+          <div id="analyticsContent"></div>
+        </section>
+
+        <section class="view" id="view-history">
+          <div class="page-heading"><div class="eyebrow">YOUR LEARNING RECORD</div><h1>Attempt history</h1><p class="subheading">Review completed practice sessions and examinations.</p></div>
+          <div id="historyContent" class="panel"></div>
+        </section>
+
+        <section class="view" id="view-mistakes">
+          <div class="page-heading"><div class="eyebrow">LEARN FROM EVERY ATTEMPT</div><h1>Mistake notebook</h1><p class="subheading">Questions you previously answered incorrectly, collected in one place.</p></div>
+          <div id="mistakesContent" class="panel"></div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>CLARITY · SMART QUIZ & EXAM</span><span>Built with HTML, CSS & JavaScript</span></footer>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><div class="eyebrow">QUESTION EDITOR</div><h2 id="modalTitle">Add a question</h2></div><button class="icon-button" id="closeModal" aria-label="Close dialog">×</button></div>
+      <form id="questionForm" class="question-form">
+        <input type="hidden" id="questionId">
+        <div class="form-grid">
+          <label>Subject<input id="questionSubject" required maxlength="40" placeholder="e.g. JavaScript"></label>
+          <label>Topic<input id="questionTopic" required maxlength="50" placeholder="e.g. Variables"></label>
+          <label>Difficulty<select id="questionDifficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+          <label class="full-field">Question<textarea id="questionText" required rows="3" maxlength="500" placeholder="Write a clear question..."></textarea></label>
+          <label>Option A<input id="optionA" required maxlength="160"></label>
+          <label>Option B<input id="optionB" required maxlength="160"></label>
+          <label>Option C<input id="optionC" required maxlength="160"></label>
+          <label>Option D<input id="optionD" required maxlength="160"></label>
+          <label>Correct answer<select id="correctAnswer"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option><option value="3">Option D</option></select></label>
+          <label class="full-field">Explanation<textarea id="questionExplanation" rows="2" maxlength="500" placeholder="Explain why the correct answer is right..."></textarea></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="button button-ghost" id="cancelQuestion">Cancel</button><button type="submit" class="button button-primary">Save question</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script defer src="js/questions.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/analytics.js"></script>
+  <script defer src="js/quiz.js"></script>
+  <script defer src="js/exam.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
