@@ -1,6 +1,6 @@
 # Clarity — Smart Quiz & Examination System
 
-An offline-first quiz and examination application built with HTML5, CSS3, and vanilla JavaScript.
+A quiz and examination application, and all the data are saved locally in user's browser.
 
 ## Run the project
 
