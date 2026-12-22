@@ -314,11 +314,6 @@ h3 { font: 700 13px/1.35 Manrope,sans-serif; margin-bottom: 5px; }
 .logout-button:hover { background: rgba(255,255,255,.13); color: #fff; }
 @media (max-width: 480px) { .auth-card { padding: 25px 20px; } .auth-screen { gap: 19px; } }
 
-/* ==============================================================
-   CLARITY — COZY DARK THEME
-   Warm charcoal surfaces, soft ivory text, sage accents.
-   This layer intentionally changes presentation only.
-   ============================================================== */
 :root {
   color-scheme: dark;
   --navy: #17191c;
@@ -609,9 +604,6 @@ select option { color: #e5dfd6; background: #24282d; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* Dashboard-only canvas: near-black background, while cards and other views
-   retain the existing Midnight Sage surfaces. The rule stops applying as soon
-   as the user navigates away from the dashboard. */
 body:has(#view-dashboard.active) .main-area {
   background: #23292d;
 }
